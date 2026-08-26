@@ -13,6 +13,8 @@ chmod +x build.sh
 ./build.sh
 ```
 
+This produces `MenuClock.app` and a DMG file.
+
 ### Installation
 
 Move `MenuClock.app` to your `/Applications` folder.

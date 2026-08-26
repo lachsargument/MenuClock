@@ -3,7 +3,7 @@ set -e
 
 APP_NAME="MenuClock"
 BUNDLE_ID="Salmonization.MenuClock"
-APP_VERSION="1.0.0"
+APP_VERSION="1.1"
 BUILD_VERSION="1"
 
 APP_BUNDLE="${APP_NAME}.app"
@@ -60,3 +60,26 @@ cat <<EOF > "${INFO_PLIST}"
 EOF
 
 echo "=> Build complete: ${APP_BUNDLE}"
+
+# 5. Package a drag-to-Applications DMG
+DMG_NAME="${APP_NAME}-${APP_VERSION}.dmg"
+STAGE_DIR=".dmg-stage"
+
+echo "=> Staging DMG contents..."
+rm -rf "${STAGE_DIR}" "${DMG_NAME}"
+mkdir -p "${STAGE_DIR}"
+cp -R "${APP_BUNDLE}" "${STAGE_DIR}/"
+
+# Symlink to /Applications (drag-and-drop install)
+ln -s /Applications "${STAGE_DIR}/Applications"
+
+echo "=> Creating ${DMG_NAME}..."
+hdiutil create \
+    -volname "${APP_NAME}" \
+    -srcfolder "${STAGE_DIR}" \
+    -ov \
+    -format UDZO \
+    "${DMG_NAME}"
+
+rm -rf "${STAGE_DIR}"
+echo "=> DMG complete: ${DMG_NAME}"

@@ -3,7 +3,7 @@ set -e
 
 APP_NAME="MenuClock"
 BUNDLE_ID="Salmonization.MenuClock"
-APP_VERSION="1.1"
+APP_VERSION="1.2"
 BUILD_VERSION="1"
 
 APP_BUNDLE="${APP_NAME}.app"

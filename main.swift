@@ -437,11 +437,11 @@ class TimerFinishedWindow: ModalPanel {
 
         let ok = NSButton(title: "OK", target: self, action: #selector(confirm))
         ok.keyEquivalent = "\r"
-        place(ok, x: width - 100, top: 76, w: 80, h: 28)
+        // Same margin and gap as the settings buttons: bezels sit ~7pt
+        // inside their frames, so OK overhangs and the frames touch.
+        place(ok, x: width - 96, top: 76, w: 80, h: 28)
         let restart = NSButton(title: "Restart Timer…", target: self, action: #selector(restart))
-        // Bezels sit ~6pt inside their frames; overlapping frames halves the
-        // visible gap.
-        place(restart, x: width - 239, top: 76, w: 140, h: 28)
+        place(restart, x: width - 236, top: 76, w: 140, h: 28)
     }
 
     @objc func restart() {
@@ -525,10 +525,13 @@ class TimerSettingsWindow: ModalPanel, NSTextFieldDelegate {
 
         let start = NSButton(title: "Start", target: self, action: #selector(confirm))
         start.keyEquivalent = "\r"
-        place(start, x: Self.width - 120, top: 280, w: 100, h: 28)
+        // Bezels sit ~7pt inside their frames, so Start overhangs the margin
+        // to line up with the countdown box, and touching frames leave a
+        // ~13pt visible gap.
+        place(start, x: Self.width - 116, top: 280, w: 100, h: 28)
         let cancel = NSButton(title: "Cancel", target: self, action: #selector(cancel))
         cancel.keyEquivalent = "\u{1b}"
-        place(cancel, x: Self.width - 232, top: 280, w: 100, h: 28)
+        place(cancel, x: Self.width - 216, top: 280, w: 100, h: 28)
 
         panel.initialFirstResponder = fields[0]
     }
